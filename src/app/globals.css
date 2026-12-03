@@ -28,6 +28,7 @@
 html {
   scroll-behavior: smooth;
   background: var(--bg);
+  overflow-x: clip;
 }
 
 body {
@@ -40,6 +41,7 @@ body {
   line-height: 1.55;
   letter-spacing: -0.01em;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 a {
@@ -75,15 +77,17 @@ a {
 .atmosphere__grid {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   background-image:
     linear-gradient(rgba(243, 239, 230, 0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(243, 239, 230, 0.045) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 20%, transparent 75%);
-  transform: perspective(600px) rotateX(52deg) translateY(-12%);
+  transform: perspective(600px) rotateX(52deg) translateY(-8%);
   transform-origin: center top;
-  opacity: 0.55;
+  opacity: 0.45;
   animation: grid-breathe 14s ease-in-out infinite alternate;
+  will-change: opacity;
 }
 
 .atmosphere__spot {
@@ -252,11 +256,13 @@ a {
 
 .hero__brand {
   margin: 0 0 1.1rem;
+  max-width: 100%;
   font-family: var(--font-display);
-  font-size: clamp(4.2rem, 14vw, 9.5rem);
+  font-size: clamp(3.4rem, 12vw, 9.5rem);
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 0.92;
   letter-spacing: -0.06em;
+  overflow-wrap: anywhere;
   animation: brand-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -382,14 +388,22 @@ a {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(1.25rem);
-  transition:
-    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
+  transform: none;
 }
 
-.reveal.is-visible {
+.reveal.reveal--motion:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(0.9rem);
+}
+
+.reveal.reveal--motion {
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.reveal--motion.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -558,17 +572,38 @@ a.work__row:hover {
 }
 
 @media (max-width: 720px) {
+  .site-header {
+    padding-inline: 1.1rem;
+  }
+
   .site-nav a:not(.lang-switch) {
     display: none;
   }
 
   .method__item {
-    grid-template-columns: 3rem 1fr;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.75rem;
   }
 
   .hero {
     align-items: flex-end;
     min-height: calc(100svh - 4rem);
+    padding-inline: 1.1rem;
+  }
+
+  .hero__plane::after {
+    width: min(88vw, 22rem);
+    height: min(88vw, 22rem);
+    right: -18%;
+    top: 4%;
+  }
+
+  .section {
+    padding-inline: 1.1rem;
+  }
+
+  .work__row {
+    padding-right: 0;
   }
 }
 
@@ -587,9 +622,11 @@ a.work__row:hover {
     animation: none !important;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .reveal,
+  .reveal.reveal--motion,
+  .reveal.reveal--motion:not(.is-visible) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
