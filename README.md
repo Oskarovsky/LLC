@@ -22,8 +22,14 @@ Open [http://localhost:3000](http://localhost:3000) — proxy redirects to `/pl`
 ## Scripts
 
 - `npm run dev` — local server
-- `npm run build` — production build
-- `npm start` — serve build
+- `npm run build` — static export to `out/`
+- `./deploy/deploy-to-vps.sh` — rsync `out/` → VPS `labs.slyk.pl`
+
+## Production
+
+- URL: **https://labs.slyk.pl**
+- Host: `91.205.75.145` · files: `/var/www/slyk/labs`
+- DNS: `A labs.slyk.pl → 91.205.75.145`
 
 ## Repo
 
