@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** Subtle cursor light + film grain — atmosphere without UI clutter. */
+/** Quiet atmosphere — no content occlusion, soft spotlight only. */
 export function Atmosphere() {
   const spotRef = useRef<HTMLDivElement>(null);
 
@@ -11,11 +11,14 @@ export function Atmosphere() {
     if (!spot) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce) {
+      spot.style.opacity = "0";
+      return;
+    }
 
     let raf = 0;
-    let x = window.innerWidth * 0.65;
-    let y = window.innerHeight * 0.25;
+    let x = window.innerWidth * 0.62;
+    let y = window.innerHeight * 0.22;
     let tx = x;
     let ty = y;
 
@@ -25,9 +28,9 @@ export function Atmosphere() {
     };
 
     const tick = () => {
-      x += (tx - x) * 0.08;
-      y += (ty - y) * 0.08;
-      spot.style.transform = `translate(${x}px, ${y}px)`;
+      x += (tx - x) * 0.06;
+      y += (ty - y) * 0.06;
+      spot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       raf = requestAnimationFrame(tick);
     };
 

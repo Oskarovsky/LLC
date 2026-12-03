@@ -59,19 +59,20 @@ a {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   overflow: hidden;
 }
 
 .atmosphere__field {
   position: absolute;
-  inset: -20%;
+  inset: -10%;
   background:
-    radial-gradient(ellipse 55% 40% at 18% 8%, rgba(214, 255, 60, 0.14), transparent 55%),
-    radial-gradient(ellipse 45% 35% at 88% 18%, rgba(120, 160, 255, 0.1), transparent 50%),
-    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(214, 255, 60, 0.05), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 18% 8%, rgba(214, 255, 60, 0.11), transparent 55%),
+    radial-gradient(ellipse 45% 35% at 88% 18%, rgba(120, 160, 255, 0.08), transparent 50%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(214, 255, 60, 0.04), transparent 55%),
     linear-gradient(180deg, #070809 0%, #0b0d10 45%, #070809 100%);
-  animation: field-drift 22s ease-in-out infinite alternate;
+  animation: field-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .atmosphere__grid {
@@ -94,25 +95,27 @@ a {
   position: absolute;
   top: 0;
   left: 0;
-  width: 42rem;
-  height: 42rem;
-  margin: -21rem 0 0 -21rem;
-  background: radial-gradient(circle, rgba(214, 255, 60, 0.12), transparent 62%);
+  width: 34rem;
+  height: 34rem;
+  margin: -17rem 0 0 -17rem;
+  background: radial-gradient(circle, rgba(214, 255, 60, 0.08), transparent 68%);
   will-change: transform;
+  contain: layout paint;
 }
 
 .atmosphere__grain {
   position: absolute;
   inset: 0;
-  opacity: 0.28;
+  opacity: 0.16;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
 
 .atmosphere__vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.42) 100%);
 }
 
 @keyframes field-drift {
@@ -136,10 +139,18 @@ a {
 /* —— Shell —— */
 .site {
   position: relative;
-  z-index: 1;
+  z-index: 0;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+.site-header,
+.site > main,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 .site-header {
@@ -231,18 +242,17 @@ a {
   box-shadow:
     inset 0 0 0 1px rgba(214, 255, 60, 0.05),
     0 0 80px rgba(214, 255, 60, 0.05);
-  animation: orbit-pulse 10s ease-in-out infinite;
+  animation: orbit-pulse 16s ease-in-out infinite;
+  opacity: 0.85;
 }
 
 @keyframes orbit-pulse {
   0%,
   100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 0.7;
+    transform: scale(1);
   }
   50% {
-    transform: scale(1.04) rotate(4deg);
-    opacity: 1;
+    transform: scale(1.03);
   }
 }
 
@@ -263,7 +273,8 @@ a {
   line-height: 0.92;
   letter-spacing: -0.06em;
   overflow-wrap: anywhere;
-  animation: brand-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  opacity: 1;
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero__line {
@@ -274,7 +285,8 @@ a {
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.035em;
-  animation: rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  opacity: 1;
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards;
 }
 
 .hero__support {
@@ -282,37 +294,26 @@ a {
   max-width: 36rem;
   color: var(--muted);
   font-size: clamp(1rem, 1.6vw, 1.125rem);
-  animation: rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+  opacity: 1;
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
 }
 
 .hero__cta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  animation: rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
-}
-
-@keyframes brand-in {
-  from {
-    opacity: 0;
-    filter: blur(10px);
-    transform: translateY(1.2rem);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: none;
-  }
+  opacity: 1;
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
 }
 
 @keyframes rise-in {
   from {
-    opacity: 0;
-    transform: translateY(1rem);
+    opacity: 0.35;
+    transform: translate3d(0, 0.55rem, 0);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -388,22 +389,6 @@ a {
 }
 
 .reveal {
-  opacity: 1;
-  transform: none;
-}
-
-.reveal.reveal--motion:not(.is-visible) {
-  opacity: 0;
-  transform: translateY(0.9rem);
-}
-
-.reveal.reveal--motion {
-  transition:
-    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal.reveal--motion.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -623,10 +608,13 @@ a.work__row:hover {
   }
 
   .reveal,
-  .reveal.reveal--motion,
-  .reveal.reveal--motion:not(.is-visible) {
+  .hero__brand,
+  .hero__line,
+  .hero__support,
+  .hero__cta {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
     transition: none !important;
   }
 }
