@@ -17,18 +17,28 @@ echo "==> Upload out/ → $HOST:$REMOTE_DIR"
 rsync -az --delete -e "ssh -i $SSH_KEY -o BatchMode=yes" \
   "$ROOT/out/" "root@$HOST:$REMOTE_DIR/"
 
-echo "==> nginx vhost"
+if ! "${SSH[@]}" "test -f /etc/letsencrypt/live/labs.slyk.pl/fullchain.pem"; then
+  echo "==> Bootstrap HTTP vhost + certbot (first run)"
+  "${SSH[@]}" "cat > /etc/nginx/sites-available/$NGINX_NAME <<'EOF'
+server {
+    listen 80;
+    listen [::]:80;
+    server_name labs.slyk.pl;
+    root /var/www/slyk/labs;
+    index index.html;
+    location = / { return 302 /pl/; }
+    location / { try_files \$uri \$uri.html \$uri/ =404; }
+}
+EOF
+ln -sfn /etc/nginx/sites-available/$NGINX_NAME /etc/nginx/sites-enabled/$NGINX_NAME
+nginx -t && systemctl reload nginx
+certbot --nginx -d labs.slyk.pl --non-interactive --agree-tos -m admin@slyk.pl --redirect"
+fi
+
+echo "==> nginx vhost with TLS"
 scp -i "$SSH_KEY" -o BatchMode=yes \
   "$ROOT/deploy/nginx-labs.slyk.pl.conf" \
   "root@$HOST:/etc/nginx/sites-available/$NGINX_NAME"
 "${SSH[@]}" "ln -sfn /etc/nginx/sites-available/$NGINX_NAME /etc/nginx/sites-enabled/$NGINX_NAME && nginx -t && systemctl reload nginx"
-
-if ! "${SSH[@]}" "test -f /etc/letsencrypt/live/labs.slyk.pl/fullchain.pem"; then
-  echo "==> Let's Encrypt"
-  "${SSH[@]}" "certbot --nginx -d labs.slyk.pl --non-interactive --agree-tos -m admin@slyk.pl --redirect || certbot --nginx -d labs.slyk.pl --non-interactive --agree-tos --register-unsafely-without-email --redirect"
-else
-  echo "==> Cert already present for labs.slyk.pl"
-fi
-
 "${SSH[@]}" "chown -R www-data:www-data '$REMOTE_DIR'"
 echo "Gotowe: https://labs.slyk.pl/"
