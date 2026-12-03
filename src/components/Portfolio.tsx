@@ -35,21 +35,19 @@ export function Portfolio({ dict }: { dict: Dictionary }) {
           );
 
           return (
-            <Reveal key={item.id} delay={i * 70}>
-              <li>
-                {item.url ? (
-                  <a
-                    className="work__row"
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {inner}
-                  </a>
-                ) : (
-                  <div className="work__row work__row--static">{inner}</div>
-                )}
-              </li>
+            <Reveal key={item.id} as="li" delay={i * 70}>
+              {item.url ? (
+                <a
+                  className="work__row"
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {inner}
+                </a>
+              ) : (
+                <div className="work__row work__row--static">{inner}</div>
+              )}
             </Reveal>
           );
         })}

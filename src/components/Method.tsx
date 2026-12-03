@@ -12,16 +12,14 @@ export function Method({ dict }: { dict: Dictionary }) {
 
       <ol className="method__list">
         {dict.method.points.map((point, i) => (
-          <Reveal key={point.title} delay={i * 90}>
-            <li className="method__item">
-              <span className="method__index" aria-hidden>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h3>{point.title}</h3>
-                <p>{point.body}</p>
-              </div>
-            </li>
+          <Reveal key={point.title} as="li" className="method__item" delay={i * 90}>
+            <span className="method__index" aria-hidden>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <h3>{point.title}</h3>
+              <p>{point.body}</p>
+            </div>
           </Reveal>
         ))}
       </ol>
