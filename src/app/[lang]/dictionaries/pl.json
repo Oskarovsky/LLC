@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "DevOne — software dowożony od końca do końca",
+    "description": "Spółka software'owa. Operatorzy one man army: ficzer, testy, infra. Przejrzyście. Precyzyjnie. Bez szumu."
+  },
+  "nav": {
+    "method": "Metoda",
+    "work": "Portfolio",
+    "contact": "Kontakt",
+    "langOther": "EN"
+  },
+  "hero": {
+    "line": "Software, który dowozimy sami.",
+    "support": "Od przyszłego roku budujemy spółkę na zasadzie one man army — jeden operator, cały ficzer: kod, testy, infra.",
+    "ctaPrimary": "Porozmawiajmy",
+    "ctaSecondary": "Zobacz pracę"
+  },
+  "method": {
+    "eyebrow": "Metoda",
+    "title": "One man army.",
+    "lead": "Nie dzielimy ficzerów na role. Operator bierze odpowiedzialność od intencji do produkcji.",
+    "points": [
+      {
+        "title": "Cały ficzer",
+        "body": "UI, API, dane, testy i deploy w jednym torze. Mniej handoffów. Mniej gubionych decyzji."
+      },
+      {
+        "title": "Infra w cenie myślenia",
+        "body": "Środowiska, CI, monitoring i sekrety nie są „później”. Są częścią dowozu."
+      },
+      {
+        "title": "Przejrzystość zamiast teatru",
+        "body": "Proste kontrakty, czytelny status, zero slajdów o niczym. Widzisz postęp, nie narrację."
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "Portfolio",
+    "title": "Rzeczy, które już działają.",
+    "lead": "Dowód, że end-to-end to nie hasło — to nawyk.",
+    "items": {
+      "veno": {
+        "name": "Veno",
+        "role": "Planer podróży",
+        "body": "PWA do układania wyjazdów z AI w pętli — od pomysłu do dnia dnia."
+      },
+      "thebill": {
+        "name": "TheBill",
+        "role": "Finanse domowe / JDG",
+        "body": "Lekki system finansów: wpływy, koszty, przejrzysty obraz bez enterprise-balastu."
+      },
+      "vixa": {
+        "name": "VIXA",
+        "role": "Portal muzyczny",
+        "body": "Pełny produkt webowy — backend, frontend, auth, treść, operacje na własnej infrastrukturze."
+      },
+      "pingair": {
+        "name": "PingAir",
+        "role": "Watchdog cen lotów",
+        "body": "Automatyzacja, która pilnuje dumpów cenowych i odciąża ręczne sprawdzanie."
+      }
+    },
+    "open": "Otwórz"
+  },
+  "contact": {
+    "eyebrow": "Kontakt",
+    "title": "Zacznijmy od rozmowy.",
+    "lead": "Krótko opisz problem albo produkt. Odpowiadamy konkretnie — bez pitch decków.",
+    "cta": "Napisz do nas",
+    "note": "Nazwa DevOne jest robocza i może się zmienić. Ambicja nie."
+  },
+  "footer": {
+    "rights": "Wszelkie prawa zastrzeżone."
+  }
+}
