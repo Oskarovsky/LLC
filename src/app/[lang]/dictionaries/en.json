@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "DevOne — software delivered end to end",
+    "description": "A software company. One-man-army operators: feature, tests, infra. Clear. Precise. No noise."
+  },
+  "nav": {
+    "method": "Method",
+    "work": "Work",
+    "contact": "Contact",
+    "langOther": "PL"
+  },
+  "hero": {
+    "line": "Software we deliver ourselves.",
+    "support": "From next year we build a company on one-man-army terms — one operator, the whole feature: code, tests, infra.",
+    "ctaPrimary": "Talk to us",
+    "ctaSecondary": "See the work"
+  },
+  "method": {
+    "eyebrow": "Method",
+    "title": "One man army.",
+    "lead": "We do not slice features into roles. An operator owns the path from intent to production.",
+    "points": [
+      {
+        "title": "The whole feature",
+        "body": "UI, API, data, tests and deploy in one track. Fewer handoffs. Fewer lost decisions."
+      },
+      {
+        "title": "Infra is part of thinking",
+        "body": "Environments, CI, monitoring and secrets are not “later”. They ship with the feature."
+      },
+      {
+        "title": "Clarity over theatre",
+        "body": "Simple contracts, readable status, zero slides about nothing. You see progress, not narrative."
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "Portfolio",
+    "title": "Things that already run.",
+    "lead": "Proof that end-to-end is a habit, not a slogan.",
+    "items": {
+      "veno": {
+        "name": "Veno",
+        "role": "Travel planner",
+        "body": "A PWA for shaping trips with AI in the loop — from spark to day-by-day."
+      },
+      "thebill": {
+        "name": "TheBill",
+        "role": "Household / sole-prop finance",
+        "body": "A light finance system: income, costs, a clear picture without enterprise ballast."
+      },
+      "vixa": {
+        "name": "VIXA",
+        "role": "Music portal",
+        "body": "A full web product — backend, frontend, auth, content, ops on owned infrastructure."
+      },
+      "pingair": {
+        "name": "PingAir",
+        "role": "Flight-price watchdog",
+        "body": "Automation that watches price dumps and removes manual checking."
+      }
+    },
+    "open": "Open"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Start with a conversation.",
+    "lead": "Briefly describe the problem or product. We answer in substance — no pitch decks.",
+    "cta": "Write to us",
+    "note": "DevOne is a working name and may change. The ambition will not."
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  }
+}
